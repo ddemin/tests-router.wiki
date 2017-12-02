@@ -5,3 +5,4 @@ This library helps to router yours parallel tests to different environments and 
     mavenCentral()
     maven { url "https://jitpack.io" }
 }`
+`dependencies { compile 'com.github.ddemin:tests-router:0.2' }`
