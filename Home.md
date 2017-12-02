@@ -9,10 +9,9 @@ This library helps to router yours parallel tests to different environments and 
 * Assigning of current environment object (for current test) to current java thread
 ### Classes interaction scheme (based on TestNG)
 <details>
-  <summary>Click to expand</summary>
-  whatever
+  <summary>Click to expand (use scaling)</summary>
+  ![](https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png)
 </details>
-![Use scaling](https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png)
 # Installation (Gradle + TestNG)
 1. Add JitPack repo `maven { url "https://jitpack.io" }`
 2. Add dependency `compile 'com.github.ddemin:tests-router:0.2'`
