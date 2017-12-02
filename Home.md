@@ -37,8 +37,9 @@ Please look at com.github.ddemin.envrouter.demo.CukeTests
 1. @Priority1 means that this feature should have priority = 1. Lowest integer value means highest priorty.
 2. @EnvTest1 means that this feature should be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment)
 ## Demo
-* Just call 'demo' gradle task. Then call 'allureReport' and 'allureServe' and look at useful Allure Report.
-### Explanation
+1. Checkout this project
+2. Execute 'gradlew demo' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
+## Explanation
 1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
 2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
 3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
