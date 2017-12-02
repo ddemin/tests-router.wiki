@@ -46,4 +46,4 @@ Please look at com.github.ddemin.envrouter.demo.CukeTests
 5. TestNG will create CukeTests objects as much as objects will returned by **routerDataProvider** (see AbstractCucumberTest)
 6. Each TestNG test will try to lock environment and find appropriate feature for testing and pull it from queue
 7. Each java thread that will execute test will have access to environment's personal properties and path to personal directory via EnvironmentsUtils#getCurrent method
-8. Environment will be released after testing of 'feature' file locked 
+8. Environment will be released after testing of 'feature' file released 
