@@ -12,7 +12,13 @@ This library helps to router yours parallel tests to different environments and 
 3. `router.threadsPerEnv` - max slots for parallel test threads for each environment. **Default - 1**
 4. `router.lock.timeout` - timeout (ms) for waiting of succesful environment lock. **Default - 60000**
 
-# Cucumber-JVM
+# Cucumber-JVM + TestNG
+## Usage
+Please look at com.github.ddemin.envrouter.demo.CukeTests
+1. Your class must extends AbstractCucumberTest
+2. Your class must have @CucumberOptions annotation
+3. Your class must have default constructor with annotation `@Factory(dataProvider = "routerDataProvider")`
+4. Your class must have some public method with annotation `@Test` that calls 'super.runNextFeature();'
 ## Tags
 1. @Priority1 means that this feature should have priority = 1. Lowest integer value means highest priorty.
 2. @EnvTest1 means that this feature should be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment)
