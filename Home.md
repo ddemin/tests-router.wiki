@@ -9,8 +9,8 @@ This library helps to router yours parallel tests to different environments and 
 * Assigning of current environment object (for current test) to current java thread
 ### Classes interaction scheme (based on TestNG)
 <details>
-  <summary>Click to expand (use scaling)</summary>
-<img src="https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png"/>
+  <summary>Click to expand (clickable image)</summary>
+<img src="https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png" onclick="window.open(this.src)"/>
 </details>
 
 
