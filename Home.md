@@ -1,24 +1,24 @@
-### Purpose
+# Purpose
 This library helps to router yours parallel tests to different environments and allows to use personal environment settings for each parallel test
-### Installation (Gradle + TestNG)
+# Installation (Gradle + TestNG)
 1. Add JitPack repo `maven { url "https://jitpack.io" }`
 2. Add dependency `compile 'com.github.ddemin:tests-router:0.2'`
 3. Be sure that test task has testNG() section with `setParallel("instances")`
-### Running
+# Running
 * Just call 'test' gradle task with system properties (starts with -D) that you want
-### System Properties
+# System Properties
 1. `router.envs.dir` - relative path from src/test/resources. This folder will be scan and all subdirectories (non-recursive) will be transformed to 'environments'. **Default - features**
 2. `router.envs.default` - name of environment that will be used by test entity if no environment will be provided to constructor. Otherwise, name 'any' will be used, that means this test entity will be routed to any available environment
 3. `router.threadsPerEnv` - max slots for parallel test threads for each environment. **Default - 1**
 4. `router.lock.timeout` - timeout (ms) for waiting of succesful environment lock. **Default - 60000**
 
-### Cucumber-JVM
+# Cucumber-JVM
 ## Tags
 1. @Priority1 means that this feature should have priority = 1. Lowest integer value means highest priorty.
 2. @EnvTest1 means that this feature should be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment)
 ## Demo
 * Just call 'demo' gradle task. Then call 'allureReport' and 'allureServe' and look at useful Allure Report.
-# Short Explanation
+### Short Explanation
 1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
 2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
 3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
