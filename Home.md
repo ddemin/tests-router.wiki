@@ -1,5 +1,12 @@
-# Purpose
+# Purpose and features
 This library helps to router yours parallel tests to different environments and allows to use personal environment settings for each parallel test
+### Features
+* Routing of test entity to appropriate environment by required environment name
+* Routing by priority
+* Routing of multiple threads to one environment
+* Waiting of environments availability with timeout
+* Storing of personal properties and path to personal folder in each environment object
+* Assigning of current environment object (for current test) to current java thread
 # Installation (Gradle + TestNG)
 1. Add JitPack repo `maven { url "https://jitpack.io" }`
 2. Add dependency `compile 'com.github.ddemin:tests-router:0.2'`
