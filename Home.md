@@ -2,9 +2,9 @@
 This library helps to router yours parallel tests to different environments and allows to use personal environment settings for each parallel test (java thread)
 ### Features
 * Routing of test entity to appropriate environment by required environment name
-* Routing by priority
-* Routing of multiple threads to one environment
-* Waiting of environments availability with timeout
+* Routing by priority (higher int value - lower priority)
+* Routing of multiple threads to one environment (configurable)
+* Waiting of environments availability with timeout (configurable)
 * Storing of personal properties and path to personal folder in each environment object
 * Assigning of current environment object (for current test) to current java thread
 ### Classes interaction scheme (based on TestNG)
