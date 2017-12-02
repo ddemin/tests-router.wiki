@@ -44,4 +44,6 @@ Please look at com.github.ddemin.envrouter.demo.CukeTests
 3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
 4. All feature files that can be found by using data from @CucumberOptions annotation will be transformed to special wrapper. This wrapper also contains feature priority (from @Priority tag) and required environment name (from @Env tag)
 5. TestNG will create CukeTests objects as much as objects will returned by **routerDataProvider** (see AbstractCucumberTest)
-6. Each TestNG test will try to lock environment and find appropriate feature from testing and pull it from queue
+6. Each TestNG test will try to lock environment and find appropriate feature for testing and pull it from queue
+7. Each java thread that will execute test will have access to environment's personal properties and path to personal directory via EnvironmentsUtils#getCurrent method
+8. Environment will be released after testing of 'feature' file locked 
