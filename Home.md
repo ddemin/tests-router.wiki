@@ -10,8 +10,10 @@ This library helps to router yours parallel tests to different environments and 
 ### Classes interaction scheme (based on TestNG)
 <details>
   <summary>Click to expand (use scaling)</summary>
-  ![](https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png)
+<img src="https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png"/>
 </details>
+
+
 # Installation (Gradle + TestNG)
 1. Add JitPack repo `maven { url "https://jitpack.io" }`
 2. Add dependency `compile 'com.github.ddemin:tests-router:0.2'`
