@@ -38,8 +38,10 @@ Please look at com.github.ddemin.envrouter.demo.CukeTests
 2. @EnvTest1 means that this feature should be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment)
 ## Demo
 * Just call 'demo' gradle task. Then call 'allureReport' and 'allureServe' and look at useful Allure Report.
-### Short Explanation
+### Explanation
 1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
 2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
 3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
 4. All feature files that can be found by using data from @CucumberOptions annotation will be transformed to special wrapper. This wrapper also contains feature priority (from @Priority tag) and required environment name (from @Env tag)
+5. TestNG will create CukeTests objects as much as objects will returned by **routerDataProvider** (see AbstractCucumberTest)
+6. Each TestNG test will try to lock environment and find appropriate feature from testing and pull it from queue
