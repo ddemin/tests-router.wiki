@@ -1,5 +1,5 @@
 # Purpose and features
-This library helps to router yours parallel tests to different environments and allows to use personal environment settings for each parallel test (java thread)
+This library helps to route yours parallel tests to different environments and allows to use personal environment settings for each parallel test (java thread)
 ### Features
 * Routing of test entity to appropriate environment by required environment name
 * Routing by priority (higher int value - lower priority)
