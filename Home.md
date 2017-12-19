@@ -40,8 +40,9 @@ Please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTests or com.git
 ## Running
 * Just call 'test' gradle task with system properties (starts with -D) that you want (see 'Installation (Gradle + TestNG)' and 'System Properties' paragraphs above)
 ## Tags
-1. @Priority1 means that this feature/scenario should have priority = 1. Lowest integer value means highest priorty.
-2. @EnvTest1 means that this feature/scenario should be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment)
+1. @Priority1 means that this feature/scenario will have priority = 1. Lowest integer value means highest priorty.
+2. @EnvTest1 means that this feature/scenario will be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment) OR default env will be used if property 'router.envs.default' is defined.
+Also property 'router.envs.forced' will override any values from @Env tag for all features/scenarios
 ## Explanation (based on demo-via-features, see 'Demo' paragraph above)
 1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
 2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
