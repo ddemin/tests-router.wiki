@@ -7,7 +7,7 @@ This library helps to route yours parallel tests to different environments and a
 * Waiting of environments availability with timeout (configurable)
 * Storing of personal properties and path to personal folder in each environment object
 * Assigning of current environment object (for current test) to current java thread
-### Classes interaction scheme (based on TestNG)
+### Classes interaction scheme (based on TestNG & AbstractCucumberFeatureTest class)
 <details>
   <summary>Click to expand (use zoom)</summary>
 <img src="https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png" onclick="window.open(this.src)"/>
@@ -39,9 +39,9 @@ Please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTests or com.git
 ## Running
 * Just call 'test' gradle task with system properties (starts with -D) that you want (see 'Installation (Gradle + TestNG)' and 'System Properties' paragraphs above)
 ## Tags
-1. @Priority1 means that this feature should have priority = 1. Lowest integer value means highest priorty.
-2. @EnvTest1 means that this feature should be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment)
-## Explanation (based on demo, see 'Demo' paragraph above)
+1. @Priority1 means that this feature/scenario should have priority = 1. Lowest integer value means highest priorty.
+2. @EnvTest1 means that this feature/scenario should be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment)
+## Explanation (based on demo-via-features, see 'Demo' paragraph above)
 1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
 2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
 3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
