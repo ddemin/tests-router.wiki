@@ -27,11 +27,11 @@ This library helps to route yours parallel tests to different environments and a
 
 # Demo (Cucumber-JVM + TestNG)
 1. Checkout this project
-2. Execute 'gradlew demo' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
+2. Execute 'gradlew demoViaFeatures' or 'gradlew demoViaScenarios' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
 
 # Cucumber-JVM + TestNG
 ## Usage
-Please look at com.github.ddemin.envrouter.demo.CukeTests
+Please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTests or com.github.ddemin.envrouter.demo.CukeScenarioBasedTests
 1. Your class must extends AbstractCucumberTest
 2. Your class must have @CucumberOptions annotation
 3. Your class must have default constructor with annotation `@Factory(dataProvider = "routerDataProvider")`
