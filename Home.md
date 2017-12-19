@@ -19,7 +19,7 @@ This library helps to route yours parallel tests to different environments and a
 3. Be sure that test task has testNG() section with `setParallel("instances")`
 
 # System Properties
-1. `router.envs.dir` - relative path from src/test/resources. This folder will be scan and all subdirectories (non-recursive) will be transformed to 'environments'. **Default - features**
+1. `router.envs.dir` - relative path from src/test/resources. This folder will be scan and all subdirectories (non-recursive) will be transformed to 'environments'. **Default - environments**
 2. `router.envs.default` - if defined then will be used as required env. name for test entity if no req. env. will be provided to constructor. Otherwise, name 'any' will be used, that means this test entity will be routed to any available environment. **Default - null**
 3. `router.envs.forced` - if defined then will be used as required env. name for each test entity in any case if defined. **Default - null**
 4. `router.threadsPerEnv` - max slots for parallel test threads for each environment. **Default - 1**
