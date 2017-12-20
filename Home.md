@@ -24,7 +24,7 @@ This library helps to route yours parallel tests to different environments and a
 3. `router.envs.forced` - if defined then will be used as required env. name for each test entity in any case if defined. **Default - null**
 4. `router.threadsPerEnv` - max slots for parallel test threads for each environment. **Default - 1**
 5. `router.lock.timeout` - timeout (ms) for waiting of succesful environment lock. **Default - 60000**
-6. `cuke.tags` - same as [Cucumber-jvm Wiki (tags)](https://github.com/cucumber/cucumber/wiki/Tags), but instead of multiple '--tags' args you must use ';' delimiter. Example: '-Dcuke.tags="@tagA or @tagC;@tagB"'
+6. `cuke.tags` - same as [Cucumber-jvm Wiki (tags)](https://github.com/cucumber/cucumber/wiki/Tags), but instead of multiple '--tags' args you must use ';' delimiter. Example: '-Dcuke.tags="@tagA or ~@tagC;@tagB"'
 # Demo (Cucumber-JVM + TestNG)
 1. Checkout this project
 2. Execute 'gradlew demoViaFeatures' or 'gradlew demoViaScenarios' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
