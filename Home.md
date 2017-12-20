@@ -31,13 +31,13 @@ This library helps to route yours parallel tests to different environments and a
 
 # Cucumber-JVM + TestNG
 ## Usage
-Please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTests or com.github.ddemin.envrouter.demo.CukeScenarioBasedTests
+For example - please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTests or com.github.ddemin.envrouter.demo.CukeScenarioBasedTests and their superclasses
 1. Your class must extends AbstractCucumberScenarioTest or AbstractCucumberFeatureTest (parallelism via scenarios or features)
-2. Your class must have @CucumberOptions annotation
+2. Your class must be annotated by @CucumberOptions
 3. Your class must have default constructor with annotation `@Factory(dataProvider = "routerDataProvider")`
-4. Your class must have some public method with annotation `@Test` that calls 'super.runNextFeature();' (for CukeFeatureBasedTests)
+4. Your class must have some public method with annotation `@Test` that calls 'super.runNextCukeEntity();'
 5. Your class must implements 'protected void processFailedLocking(EnvironmentLock<T> lock);'
-6. For access to environment directory path and properties (env props. + system props.) you should call 'EnvironmentsUtils.getCurrent();' or 'EnvironmentsUtils.getCurrent().getProperties();'. See com.github.ddemin.envrouter.demo.step.StepDefs class
+6. For access to environment directory path and properties (env props. + system props.) you should call 'EnvironmentsUtils.getCurrent();' or 'EnvironmentsUtils.getCurrent().getProperties();'. See com.github.ddemin.envrouter.demo.step.StepDefs class for example
 ## Running
 * Just call 'test' gradle task with system properties (starts with -D) that you want (see 'Installation (Gradle + TestNG)' and 'System Properties' paragraphs above)
 ## Tags
