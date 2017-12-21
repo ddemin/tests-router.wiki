@@ -29,7 +29,7 @@ This library helps to route yours parallel tests to different environments and a
 # Demo (Cucumber-JVM + TestNG)
 1. Checkout this project
 2. Execute 'gradlew demoViaFeatures' or 'gradlew demoViaScenarios' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
-## Explanation (based on demo-via-features, see 'Demo' paragraph above)
+## Explanation (based on demoViaFeatures task)
 1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
 2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
 3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
