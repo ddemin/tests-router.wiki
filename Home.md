@@ -7,6 +7,7 @@ This library helps to route yours parallel tests to different environments and a
 * Waiting of environments availability with timeout (configurable)
 * Storing of personal properties and path to personal folder in each environment object
 * Assigning of current environment object (for current test) to current java thread
+* CUCUMBER: Parallel tests based on features or scenarios (via TestNG)
 ### Classes interaction scheme (based on TestNG & AbstractCucumberFeatureTest class)
 <details>
   <summary>Click to expand (use zoom)</summary>
