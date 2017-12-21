@@ -29,6 +29,15 @@ This library helps to route yours parallel tests to different environments and a
 # Demo (Cucumber-JVM + TestNG)
 1. Checkout this project
 2. Execute 'gradlew demoViaFeatures' or 'gradlew demoViaScenarios' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
+## Explanation (based on demo-via-features, see 'Demo' paragraph above)
+1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
+2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
+3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
+4. All feature files that can be found by using data from @CucumberOptions annotation will be transformed to special wrapper. This wrapper also contains feature priority (from @Priority tag) and required environment name (from @Env tag)
+5. TestNG will create CukeTests objects as much as objects will returned by **routerDataProvider** (see AbstractCucumberTest)
+6. Each TestNG test will try to lock environment and find appropriate feature for testing and pull it from queue
+7. Each java thread that will execute test will have access to environment's personal properties and path to personal directory via EnvironmentsUtils#getCurrent method
+8. Environment will be released after testing of 'feature' file
 
 # Cucumber-JVM + TestNG
 ## Usage
@@ -45,12 +54,4 @@ For example - please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTe
 1. @Priority1 means that this feature/scenario will have priority = 1. Lowest integer value means highest priorty.
 2. @EnvTest1 means that this feature/scenario will be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment) OR default env will be used if property 'router.envs.default' is defined.
 Also property 'router.envs.forced' will override any values from @Env tag for all features/scenarios
-## Explanation (based on demo-via-features, see 'Demo' paragraph above)
-1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
-2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
-3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
-4. All feature files that can be found by using data from @CucumberOptions annotation will be transformed to special wrapper. This wrapper also contains feature priority (from @Priority tag) and required environment name (from @Env tag)
-5. TestNG will create CukeTests objects as much as objects will returned by **routerDataProvider** (see AbstractCucumberTest)
-6. Each TestNG test will try to lock environment and find appropriate feature for testing and pull it from queue
-7. Each java thread that will execute test will have access to environment's personal properties and path to personal directory via EnvironmentsUtils#getCurrent method
-8. Environment will be released after testing of 'feature' file
+3. Feel free to use tags functionality for tests filtering (see System Properties paragraph, 'cuke.tags' property description)
