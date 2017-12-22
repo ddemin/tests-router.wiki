@@ -16,7 +16,7 @@ This library helps to route yours parallel tests to different environments and a
 
 # Installation (Gradle + TestNG)
 1. Add JitPack repo `maven { url "https://jitpack.io" }`
-2. Add dependency `compile 'com.github.ddemin:tests-router:0.2.4'`
+2. Add dependency `compile 'com.github.ddemin:tests-router:0.4.1-fix'`
 3. Be sure that test task has testNG() section with `setParallel("instances")`
 
 # System Properties
