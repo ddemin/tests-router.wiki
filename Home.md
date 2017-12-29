@@ -1,13 +1,13 @@
 # Purpose and features
 This library helps to route yours parallel tests to different environments and allows to use personal environment settings for each parallel test (java thread)
 ### Features
-* Routing of test entity to appropriate environment by required environment name
+* Routing of test entity (test thread) to appropriate environment by required environment name
+* Assigning of current environment object (for current test) to current java thread
+* Storing of personal properties and path to personal folder in each environment object
 * Routing by priority (higher int value - lower priority)
 * Routing of multiple threads to one environment (configurable)
 * Waiting of environments availability with timeout (configurable)
-* Storing of personal properties and path to personal folder in each environment object
-* Assigning of current environment object (for current test) to current java thread
-* CUCUMBER: Parallel tests based on features or scenarios (via TestNG)
+* CUCUMBER: Parallel tests based on features OR scenarios (via TestNG)
 * CUCUMBER: Support of Logback MDC discriminator via test entity's name (see logback.xml & AbstractCucumberTest.class)
 ### Classes interaction scheme (based on TestNG & AbstractCucumberFeatureTest class)
 <details>
