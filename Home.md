@@ -31,18 +31,6 @@ This library helps to route yours parallel tests to different environments and a
 1. `cuke.tags` - same as [Cucumber-jvm Wiki (tags)](https://github.com/cucumber/cucumber/wiki/Tags), but instead of multiple '--tags' args you must use ';' delimiter. Example: '-Dcuke.tags="@tagA or not @tagC;@tagB"'
 2. `cuke.converters` - ',' delimited list of full class names of implementations of ConverterMatcher (see XStreamConverters). Will be registered for Cucumber runtime when RouterCucumberCli will be used
 3. `cuke.guice.modules` - ',' delimited list of full class names of implementations of Module (see Guice modules). Will be injected when RouterCucumberCli will be used
-# Demo (Cucumber-JVM + TestNG)
-1. Checkout this project
-2. Execute 'gradlew demoViaFeatures' or 'gradlew demoViaScenarios' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
-## Explanation (based on demoViaFeatures task)
-1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
-2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
-3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
-4. All feature files that can be found by using data from @CucumberOptions annotation will be transformed to special wrapper. This wrapper also contains feature priority (from @Priority tag), required environment name (from @Env tag) and requirement of hard-locking (one thread per env, from @SingleThread tag)
-5. TestNG will create CukeTests objects as much as objects will returned by **routerDataProvider** (see AbstractCucumberTest)
-6. Each TestNG test will try to lock environment and find appropriate feature for testing and pull it from queue
-7. Each java thread that will execute test will have access to environment's personal properties and path to personal directory via EnvironmentsUtils#getCurrent method
-8. Environment will be released after testing of 'feature' file
 
 # Cucumber-JVM + TestNG
 ## Usage
@@ -61,3 +49,15 @@ For example - please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTe
 Also property 'router.envs.forced' will override any values from @Env tag for all features/scenarios
 3. @SingleThread means that this feature/scenario will hard-lock of required environment - only one (this) test-thread will be executed on target environment (other threads that require same env. will be waiting). Entities with this tag will have lower priority than entities with same @Priority tag
 4. Feel free to use cucumber-jvm tags functionality for tests filtering (see System Properties paragraph & 'cuke.tags' property description)
+# Demo (Cucumber-JVM + TestNG)
+1. Checkout this project
+2. Execute 'gradlew demoViaFeatures' or 'gradlew demoViaScenarios' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
+## Explanation (based on demoViaFeatures task)
+1. All directories (non-recursive) inside src/test/resources/environments mean 'defined environments' and will be saved as Environment objects
+2. Each Environment object will read all properties from .properties files from personal folder and enrich them with System properties
+3. Also each Environment object will be enriched with properties that store in .properties files in src/test/resources/environments (non-recursive)
+4. All feature files that can be found by using data from @CucumberOptions annotation will be transformed to special wrapper. This wrapper also contains feature priority (from @Priority tag), required environment name (from @Env tag) and requirement of hard-locking (one thread per env, from @SingleThread tag)
+5. TestNG will create CukeTests objects as much as objects will returned by **routerDataProvider** (see AbstractCucumberTest)
+6. Each TestNG test will try to lock environment and find appropriate feature for testing and pull it from queue
+7. Each java thread that will execute test will have access to environment's personal properties and path to personal directory via EnvironmentsUtils#getCurrent method
+8. Environment will be released after testing of 'feature' file
