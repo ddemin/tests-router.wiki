@@ -21,12 +21,16 @@ This library helps to route yours parallel tests to different environments and a
 3. Be sure that test task has testNG() section with `setParallel("instances")`
 
 # System Properties
+### Global
 1. `router.envs.dir` - relative path from src/test/resources. This folder will be scan and all subdirectories (non-recursive) will be transformed to 'environments'. **Default - environments**
 2. `router.envs.default` - if defined then will be used as required env. name for test entity if no req. env. will be provided to constructor. Otherwise, name 'any' will be used, that means this test entity will be routed to any available environment. **Default - null**
 3. `router.envs.forced` - if defined then will be used as required env. name for each test entity in any case if defined. **Default - null**
 4. `router.threadsPerEnv` - max slots for parallel test threads for each environment. **Default - 1**
 5. `router.lock.timeout` - timeout (ms) for waiting of succesful environment lock. **Default - 60000**
-6. `cuke.tags` - same as [Cucumber-jvm Wiki (tags)](https://github.com/cucumber/cucumber/wiki/Tags), but instead of multiple '--tags' args you must use ';' delimiter. Example: '-Dcuke.tags="@tagA or not @tagC;@tagB"'
+### For Cucumber-JVM
+1. `cuke.tags` - same as [Cucumber-jvm Wiki (tags)](https://github.com/cucumber/cucumber/wiki/Tags), but instead of multiple '--tags' args you must use ';' delimiter. Example: '-Dcuke.tags="@tagA or not @tagC;@tagB"'
+2. `cuke.converters` - ',' delimited list of full class names of ConverterMatcher classes (see XStreamConverters). Will be registered for Cucumber runtime when RouterCucumberCli will be used
+3. `cuke.guice.modules` - ',' delimited list of full class names of Module classes (see Guice modules). Will be injected when RouterCucumberCli will be used
 # Demo (Cucumber-JVM + TestNG)
 1. Checkout this project
 2. Execute 'gradlew demoViaFeatures' or 'gradlew demoViaScenarios' in project root. Then execute 'gradlew allureReport allureServe' that will open Allure Report in default web browser.
