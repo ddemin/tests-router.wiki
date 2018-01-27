@@ -47,6 +47,7 @@ For example - please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTe
 * Install latests Cucumber for Java plugin
 * Go to "Run / Edit Configurations / Defaults / Cucumber java"
 * Set "Main class" = com.github.ddemin.envrouter.cucumber2.RouterCucumberCli
+* Set "Glue" _(path to package that contains step definitions classes)_ = com.myproject.highlevelpackage
 * Set "VM Options" = -Drouter.envs.forced=mir_ddemin_standalone -Dcuke.converters=packagepath.to.first.convertermatcher.Implementation,packagepath.to.second.convertermatcher.Implementation,
 -Dcuke.guice.modules=packagepath.to.first.implementation.ofguicemodule.Class,packagepath.to.second.implementation.ofguicemodule.Class -Dother.properties
 * Go to feature file, right-mouse click on scenario or feature, select Run or Debug and click on it
