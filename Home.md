@@ -9,11 +9,6 @@ This library helps to route yours parallel tests to different environments and a
 * Waiting of environments availability with timeout (configurable)
 * CUCUMBER: Parallel tests based on features OR scenarios (via TestNG)
 * CUCUMBER: Support of Logback MDC discriminator via test entity's name (see logback.xml & AbstractCucumberTest.class)
-### Classes interaction scheme (based on TestNG & AbstractCucumberFeatureTest class)
-<details>
-  <summary>Click to expand (use zoom)</summary>
-<img src="https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png" onclick="window.open(this.src)"/>
-</details>
 
 # Installation (Gradle + TestNG)
 1. Add JitPack repo `maven { url "https://jitpack.io" }`
@@ -69,3 +64,8 @@ Also property 'router.envs.forced' will override any values from @Env tag for al
 6. Each TestNG test will try to lock environment and find appropriate feature for testing and pull it from queue
 7. Each java thread that will execute test will have access to environment's personal properties and path to personal directory via EnvironmentsUtils#getCurrent method
 8. Environment will be released after testing of 'feature' file
+### Classes interaction scheme (based on TestNG & AbstractCucumberFeatureTest class)
+<details>
+  <summary>Click to expand (use zoom)</summary>
+<img src="https://github.com/ddemin/tests-router/blob/master/img/Tests-router-testng-scheme.png" onclick="window.open(this.src)"/>
+</details>
