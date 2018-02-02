@@ -7,6 +7,8 @@ This library helps to route yours parallel tests to different environments and a
 * Routing by priority (higher int value - lower priority)
 * Routing of multiple threads to one environment (configurable)
 * Waiting of environments availability with timeout (configurable)
+* Assigning some environment to entities that doesn't have environment (default environment)
+* Overriding of environment for all entities (forced environment)
 * CUCUMBER: Parallel tests based on features OR scenarios (via TestNG)
 * CUCUMBER: Support of Logback MDC discriminator via test entity's name (see logback.xml & AbstractCucumberTest.class)
 * CUCUMBER: Support of tests running via CLI class (applicable to Cucumber-java IDEA plugin) with Guice and Converters support (see System Properties below)
