@@ -51,10 +51,10 @@ For example - please look at com.github.ddemin.envrouter.demo.CukeFeatureBasedTe
 -Dcuke.guice.modules=packagepath.to.first.implementation.ofguicemodule.Class,packagepath.to.second.implementation.ofguicemodule.Class -Dother.properties
 * Go to feature file, right-mouse click on scenario or feature, select Run or Debug and click on it
 ## Tags
-1. @Priority1 means that this feature/scenario will have priority = 1. Lowest integer value means highest priorty.
-2. @EnvTest1 means that this feature/scenario will be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment) OR default env will be used if property 'router.envs.default' is defined.
+1. `@Priority1` means that this feature/scenario will have priority = 1. Lowest integer value means highest priorty.
+2. `@EnvTest1` means that this feature/scenario will be routed to environment with name 'test1'. If tag missed then default environment will be used, otherwise - 'any' environment will be used (feature will be routed to any available defined environment) OR default env will be used if property 'router.envs.default' is defined.
 Also property 'router.envs.forced' will override any values from @Env tag for all features/scenarios
-3. @SingleThread means that this feature/scenario will hard-lock of required environment - only one (this) test-thread will be executed on target environment (other threads that require same env. will be waiting). Entities with this tag will have lower priority than entities with same @Priority tag
+3. `@SingleThread` means that this feature/scenario will hard-lock of required environment - only one (this) test-thread will be executed on target environment (other threads that require same env. will be waiting). Entities with this tag will have lower priority than entities with same @Priority tag
 4. Feel free to use cucumber-jvm tags functionality for tests filtering (see System Properties paragraph & 'cuke.tags' property description)
 # Demo (Cucumber-JVM + TestNG)
 1. Checkout this project
