@@ -24,8 +24,8 @@ This library helps to route yours parallel tests to different environments and a
 5. `router.lock.timeout` - timeout (ms) for waiting of succesful environment lock. **Default - 60000**
 ### For Cucumber-JVM
 1. `cuke.tags` - same as [Cucumber-jvm Wiki (tags)](https://github.com/cucumber/cucumber/wiki/Tags), but instead of multiple '--tags' args you must use ';' delimiter. Example: '-Dcuke.tags="@tagA or not @tagC;@tagB"'
-2. `cuke.converters` - ',' delimited list of full class names of implementations of ConverterMatcher (see XStreamConverters). Will be registered for Cucumber runtime when RouterCucumberCli will be used
-3. `cuke.guice.modules` - ',' delimited list of full class names of implementations of Module (see Guice modules). Will be injected when RouterCucumberCli will be used
+2. `cuke.converters` - ',' delimited list of full classes (OR packages) names that contains implementation of ConverterMatcher (see XStreamConverters). Will be registered for Cucumber runtime when RouterCucumberCli will be used
+3. `cuke.guice.modules` - ',' delimited list of full classes (OR packages) names that contains implementation of Module (see Guice modules). Will be injected when RouterCucumberCli will be used
 
 # Cucumber-JVM + TestNG
 ## Usage
