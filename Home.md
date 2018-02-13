@@ -4,7 +4,7 @@ This library helps to route yours parallel tests to different environments and a
 * Routing of test entity (test thread) to appropriate environment by required environment name
 * Assigning of current environment object (for current test) to current java thread
 * Storing of personal properties and path to personal folder in each environment object
-* Routing by priority (higher int value - lower priority)
+* Routing/balancing by priority (higher int value - lower priority)
 * Routing of multiple threads to one environment (configurable)
 * Waiting of environments availability with timeout (configurable)
 * Executing of only one thread per environment for some marked entities (other entities are waiting)
