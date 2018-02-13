@@ -15,8 +15,8 @@ This library helps to route yours parallel tests to different environments and a
 * CUCUMBER: Support of tests running via CLI class (applicable to Cucumber-java IDEA plugin) with Google Guice and XStreamConverters support (see System Properties below)
 
 # Installation (Gradle + TestNG)
-1. Add JitPack repo `maven { url "https://jitpack.io" }`
-2. Add dependency `compile 'com.github.ddemin:tests-router:0.6.7'`
+1. Go to [page on Maven Central](https://mvnrepository.com/artifact/com.github.ddemin/tests-router/latest)
+2. Choose your dependency management tool and add appropriate code to your configuration
 3. Be sure that `test` task has `testNG()` section with `setParallel("instances")`
 
 # System Properties
