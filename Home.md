@@ -12,7 +12,7 @@ This library helps to route yours parallel tests to different environments and a
 * Overriding of environment for all entities (forced environment)
 * CUCUMBER: Parallel tests based on features OR scenarios (via TestNG)
 * CUCUMBER: Support of Logback MDC discriminator via test entity's name (see logback.xml & AbstractCucumberTest.class)
-* CUCUMBER: Support of tests running via CLI class (applicable to Cucumber-java IDEA plugin) with Guice and Converters support (see System Properties below)
+* CUCUMBER: Support of tests running via CLI class (applicable to Cucumber-java IDEA plugin) with Google Guice and XStreamConverters support (see System Properties below)
 
 # Installation (Gradle + TestNG)
 1. Add JitPack repo `maven { url "https://jitpack.io" }`
